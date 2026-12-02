@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>بلان مستر شيكا — ديسمبر ٢٠٢٦</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +10,8 @@
 <style>
 :root{--gold:#D4A12A;--lapis:#1F4E9C;--turq:#1FA7A0;--red:#B5301F;--ink:#1B0F09;--cream:#FFF3D6;--deep:#7A2E0A}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
 body{font-family:'Titillium Web','Tajawal',sans-serif;color:var(--ink);line-height:1.7;min-height:100vh;overflow-x:hidden;
 background:radial-gradient(circle at 50% 0%,#FFF3C4 0,rgba(255,243,196,0) 45%),linear-gradient(180deg,#F8DDA6 0%,#EDB45E 40%,#D2792B 75%,#9C4A16 100%);background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(120,60,0,.08) 1px,transparent 1px);background-size:14px 14px;pointer-events:none;z-index:0}
@@ -18,8 +19,8 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 @keyframes march{to{background-position-x:-52px}}
 .scarab{position:absolute;top:2px;width:22px;height:22px;animation:crawl 20s linear infinite}
 @keyframes crawl{from{transform:translateX(105vw) rotate(-90deg)}to{transform:translateX(-10vw) rotate(-90deg)}}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
-.hero{padding:34px 0 30px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));position:relative;z-index:1;overflow-x:clip}
+.hero{padding:34px 0 30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
 .wsun{width:min(300px,80%);display:block;margin-bottom:6px;animation:glide 5s ease-in-out infinite}
 .wsun .wing{transform-origin:150px 55px;animation:flapw 3s ease-in-out infinite}
 @keyframes flapw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
@@ -51,7 +52,7 @@ body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(
 .slot input{display:none}
 .slot svg{width:90px;animation:fl 4s ease-in-out infinite}
 .torch{position:absolute;bottom:6%;width:34px;z-index:3}
-.torch.l{left:-20px}.torch.r{right:-20px}
+.torch.l{left:-8px}.torch.r{right:-8px}
 .flame{transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
 .torch.r .flame{animation-delay:.2s}
 @keyframes flick{from{transform:scale(1,1) skewX(-4deg)}to{transform:scale(.85,1.15) skewX(5deg)}}
@@ -90,7 +91,7 @@ h2{font-weight:900;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2}
 @keyframes sweep{to{left:130%}}
 .day:hover{transform:translateY(-7px) rotate(-1.2deg) scale(1.025);background:#FFF9E8;box-shadow:7px 9px 0 var(--deep),0 0 24px rgba(212,161,42,.9)}
 .day:nth-child(even):hover{transform:translateY(-7px) rotate(1.2deg) scale(1.025)}
-.num{align-self:flex-start;display:inline-flex;align-items:baseline;gap:2px;border:3px solid var(--ink);border-radius:999px;padding:0 16px;background:#FFE9A8;font-family:Cinzel,serif;font-weight:900;font-size:1.7rem;line-height:1.35;transition:transform .25s,background .25s}
+.num{direction:ltr;align-self:flex-start;display:inline-flex;align-items:baseline;gap:2px;border:3px solid var(--ink);border-radius:999px;padding:0 16px;background:#FFE9A8;font-family:Cinzel,serif;font-weight:900;font-size:1.7rem;line-height:1.35;transition:transform .25s,background .25s}
 .num small{font-size:.85rem;font-weight:700}
 .day:hover .num{transform:scale(1.14);background:var(--gold)}
 .wd{font-weight:800;font-size:.95rem;margin-top:-2px;color:var(--deep)}
@@ -122,6 +123,30 @@ footer .k{font-weight:300}footer .b{font-weight:900;font-size:1.3rem;color:#FFD9
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.stage{order:-1;width:min(300px,86%)}}
 @media(max-width:600px){.cluster{display:none}.fl{width:40px;height:40px}.cart{padding:4px 44px 4px 30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media(hover:none){.day:hover,.day:nth-child(even):hover{transform:none;background:rgba(255,243,214,.93);box-shadow:4px 4px 0 var(--deep)}.day.fri:hover{background:linear-gradient(135deg,#F7D77A,#D4A12A)}.day:hover::after{animation:none}.day:hover .num{transform:none;background:#FFE9A8}.day:hover .ico svg{animation:none}.stage:hover .frame,.cart:hover{transform:none}.hero h1:hover{letter-spacing:normal}.day:active{transform:scale(.98)}}
+@media(max-width:600px){
+.band{height:22px}.scarab{width:18px;height:18px;top:2px}
+.hero{padding-top:18px;gap:22px}
+.stage{width:min(290px,82%);padding-top:44px}
+.eye{width:76px;margin-left:-38px}
+.torch{width:26px}
+.fl{width:38px;height:38px}
+.wsun{width:min(240px,70%)}
+.hero h1{font-size:clamp(2.2rem,11vw,3rem)}
+.cart{padding:2px 40px 2px 26px;border-width:4px}
+.cart::after{left:12px;width:5px}
+.hero p{font-size:1rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat{padding:4px 2px;border-radius:12px}.stat b{font-size:1.3rem}.stat span{font-size:.75rem}
+section{padding:24px 0}
+.chips{gap:6px;margin:14px 0 20px}.chip{min-height:40px;padding:2px 14px}
+.grid{grid-template-columns:1fr;gap:12px}
+.day{padding:20px 16px 14px;box-shadow:3px 3px 0 var(--deep)}
+.ico svg{width:38px;height:38px}
+footer svg.hills{height:120px}.boat{bottom:40px;width:52px}
+}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -131,7 +156,7 @@ footer .k{font-weight:300}footer .b{font-weight:900;font-size:1.3rem;color:#FFD9
 <div>
 <svg class="wsun" viewBox="0 0 300 100" aria-hidden="true">
 <g class="wing"><path d="M150 50C110 30 60 28 10 44 50 46 90 54 150 62z" fill="#1F4E9C"/><path d="M150 58C105 48 60 50 22 62 60 62 100 68 150 72z" fill="#B5301F"/><path d="M150 66C110 62 70 66 40 78 80 76 110 80 150 82z" fill="#D4A12A"/></g>
-<g class="wing" transform="translate(300 0) scale(-1 1)"><path d="M150 50C110 30 60 28 10 44 50 46 90 54 150 62z" fill="#1F4E9C"/><path d="M150 58C105 48 60 50 22 62 60 62 100 68 150 72z" fill="#B5301F"/><path d="M150 66C110 62 70 66 40 78 80 76 110 80 150 82z" fill="#D4A12A"/></g>
+<g transform="translate(300 0) scale(-1 1)"><g class="wing"><path d="M150 50C110 30 60 28 10 44 50 46 90 54 150 62z" fill="#1F4E9C"/><path d="M150 58C105 48 60 50 22 62 60 62 100 68 150 72z" fill="#B5301F"/><path d="M150 66C110 62 70 66 40 78 80 76 110 80 150 82z" fill="#D4A12A"/></g></g>
 <circle cx="150" cy="48" r="22" fill="#D4A12A" stroke="#1B0F09" stroke-width="4"/><circle cx="150" cy="48" r="12" fill="#B5301F"/>
 </svg>
 <div class="kicker">خطة المحتوى — ديسمبر ٢٠٢٦</div>
@@ -274,14 +299,14 @@ if(PHOTO)show(PHOTO);
 document.getElementById('pick').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>show(r.result);r.readAsDataURL(f)});
 // floaters
 const stg=document.getElementById('stage');
-[[EG.ankh,'top:6%;right:-12%'],[EG.scarab,'bottom:4%;right:-12%;animation-delay:.8s'],[EG.lotus,'top:14%;left:-12%;animation-delay:1.4s'],[IC.pyramid,'bottom:14%;left:-13%;animation-delay:2s']].forEach(([s,sty])=>{
+[[EG.ankh,'top:6%;right:-5%'],[EG.scarab,'bottom:4%;right:-5%;animation-delay:.8s'],[EG.lotus,'top:14%;left:-5%;animation-delay:1.4s'],[IC.pyramid,'bottom:14%;left:-5%;animation-delay:2s']].forEach(([s,sty])=>{
  const e=document.createElement('div');e.innerHTML=s;const v=e.firstChild;v.classList.add('fl');v.setAttribute('style',sty);stg.appendChild(v);
 });
 // scarabs on bands
 document.querySelectorAll('.band').forEach((b,i)=>{b.insertAdjacentHTML('beforeend',EG.scarab.replace('<svg','<svg class="scarab" style="animation-delay:-'+(i*9)+'s"'))});
 // sand + birds
 const sd=document.createElement('div');sd.className='sand';sd.setAttribute('aria-hidden','true');
-for(let i=0;i<22;i++){const p=document.createElement('i');p.style.cssText='left:'+Math.random()*110+'%;animation-duration:'+(9+Math.random()*12)+'s;animation-delay:-'+Math.random()*15+'s;width:'+(3+Math.random()*4)+'px;height:'+(3+Math.random()*4)+'px';sd.appendChild(p)}
+for(let i=0;i<(innerWidth<600?9:22);i++){const p=document.createElement('i');p.style.cssText='left:'+Math.random()*110+'%;animation-duration:'+(9+Math.random()*12)+'s;animation-delay:-'+Math.random()*15+'s;width:'+(3+Math.random()*4)+'px;height:'+(3+Math.random()*4)+'px';sd.appendChild(p)}
 document.body.prepend(sd);
 const bd=document.createElement('div');bd.className='birds';bd.setAttribute('aria-hidden','true');
 const bs='<svg viewBox="0 0 40 16"><path d="M2 12q9-14 18 0q9-14 18 0" stroke="#1B0F09" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
